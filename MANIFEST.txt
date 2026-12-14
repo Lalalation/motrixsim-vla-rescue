@@ -1,0 +1,14 @@
+MotrixSim VLA stack - offline rescue bundle
+packed: 2026-12-14T17:21:46Z
+
+01_code_env.tgz              source, docs, scripts, requirements, README
+02_results.tgz               every eval run + training logs + loss curves + lerobot meta
+03_sdk_wheels.tar            motrixsim 1.0.0 + core wheel (not on PyPI)
+04_smolvla_v2_002000.tar     SmolVLA fine-tuned 2000 steps (grasp 100%), pretrained_model only
+05_lerobot_dr.tgz            LeRobot domain-randomised set (70 eps)
+06_minivla_weights.tar       MiniVLA v2/v3/big70 ckpts + 6 ablation runs
+07_datasets_v2.tgz           synthetic HDF5 v2 (139 eps, 11847 frames)
+08_datasets_v1_lineage.tgz   synthetic HDF5 v1 / v1b / v1_degraded / v1_dr
+
+rebuild env: pip install -r requirements.txt + pip install 03_sdk_wheels.tar contents
+Linux cubebox- 6.6.69-cube.guest.3.3.1.2-gb0027f4cd117 #1 SMP PREEMPT_DYNAMIC Thu Nov 19 20:24:49 CST 2026 x86_64 x86_64 x86_64 GNU/Linux
