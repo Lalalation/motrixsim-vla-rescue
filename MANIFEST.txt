@@ -1,14 +1,23 @@
 MotrixSim VLA stack - offline rescue bundle
-packed: 2026-12-14T17:21:46Z
+packed: 2026-12-14T17:56:01Z
 
-01_code_env.tgz              source, docs, scripts, requirements, README
-02_results.tgz               every eval run + training logs + loss curves + lerobot meta
-03_sdk_wheels.tar            motrixsim 1.0.0 + core wheel (not on PyPI)
-04_smolvla_v2_002000.tar     SmolVLA fine-tuned 2000 steps (grasp 100%), pretrained_model only
-05_lerobot_dr.tgz            LeRobot domain-randomised set (70 eps)
-06_minivla_weights.tar       MiniVLA v2/v3/big70 ckpts + 6 ablation runs
-07_datasets_v2.tgz           synthetic HDF5 v2 (139 eps, 11847 frames)
-08_datasets_v1_lineage.tgz   synthetic HDF5 v1 / v1b / v1_degraded / v1_dr
+[repo files]
+01_code_env.tgz      source, docs, scripts, requirements, README
+02_results.tgz       all eval runs (incl. pi0-LoRA 20 ep), logs, loss curves, lerobot meta
+03_sdk_wheels.tar    motrixsim 1.0.0 + motrixsim_core wheels (not on PyPI)
+05_lerobot_dr.tgz    LeRobot domain-randomised set (70 eps)
 
-rebuild env: pip install -r requirements.txt + pip install 03_sdk_wheels.tar contents
-Linux cubebox- 6.6.69-cube.guest.3.3.1.2-gb0027f4cd117 #1 SMP PREEMPT_DYNAMIC Thu Nov 19 20:24:49 CST 2026 x86_64 x86_64 x86_64 GNU/Linux
+[release v0.1-rescue assets]
+04_smolvla_v2_002000.tar  SmolVLA fine-tune @2000 steps (grasp 100%, place 0%)
+09_smolvla_v2_008000.tar  SmolVLA fine-tune @8000 steps (final run)
+10_smolvla_v2_004000.tar  SmolVLA fine-tune @4000 steps (learning curve)
+06_minivla_weights.tar    MiniVLA v2/v3/big70 ckpts + 6 ablations
+07_datasets_v2.tgz        synthetic HDF5 v2 (139 eps, 11847 frames)
+08_datasets_v1_lineage.tgz synthetic HDF5 v1 / v1b / v1_degraded / v1_dr
+
+[sizes and checksums]
+01_code_env.tgz                    279117  c40bef0d066bf25af71ae116145b34c3
+02_results.tgz                   56651356  70fbe34c38c72da2598bb5c98d4f9523
+03_sdk_wheels.tar                92119040  bc1ad04e360fff9aff5ebaa5c3187590
+05_lerobot_dr.tgz                 6639904  aa2f90990b758270c93e240651607143
+04_smolvla_v2_002000.tar       1197824000  f68aeaed348e0b0aed56b8d9a2f80b41
