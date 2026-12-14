@@ -19,6 +19,8 @@ packed: 2026-12-14T17:21Z   refreshed: 2026-12-15T04:00+08:00
 | 12_outputs_full.tgz          | 完整 outputs/：两次 20 回合评测 + 40 段视频 + 全部日志 + 图表 |
 | 13_smolvla_002000_training_state.tar | 2000 步优化器/调度器/rng 状态（可续训） |
 | 14_repo_snapshot_2317.tar.gz | 12-14 23:17 整仓快照（历史备份，与当前内容重叠） |
+| 15_workspace_snapshot.tar.gz | 12-14 19:33 的 /workspace 旧快照（248 MB，与 14 部分重叠） |
+| 16_user_uploads.tgz       | 用户上传的原始材料：任务 PDF + 过程截图（1 MB） |
 
 ## 2026-12-15 补跑（交付物缺口已补齐）
 
