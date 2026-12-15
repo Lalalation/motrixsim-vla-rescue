@@ -1,0 +1,175 @@
+# 终版报告：MotrixSim `stack_color_blocks` 合成数据 + VLA 后训练
+
+> 本文件合并了此前的 `RESULTS.md` / `FAILURES.md` 与 v0.5 的三份审计产物
+> （失败归因、评分口径审计、分辨率探针），所有数字都能从 `outputs/` 里的原始记录重算。
+> 重算命令：`python -m analysis.rescore_official && python -m analysis.failure_attribution && python -m analysis.rubric_audit`。
+
+---
+
+## 1. 任务与验收口径
+
+**任务**：在 MotrixSim 中搭建与 RoboChallenge Table30 `stack_color_blocks` 对齐的仿真场景，用脚本专家采集合成数据，
+选择一个开源 VLA 基线做后训练，在随机初始位姿下按官方评分规则评测 20 回合。
+
+**评分（官方原文）**：
+
+```
+5 points: Grasp a block correctly.
+5 points: Place the grasped block on top of another block.
+```
+
+`score = 5·[grasp] + 5·[place]`，`success = grasp ∧ place`，无重试扣分。
+颜色正确性（抓对黄块 / 支撑块是橙块）与重试次数作为诊断项保留，不进入主分与 SR。
+
+**验收对照**：
+
+| 验收项 | 状态 | 证据 |
+| --- | --- | --- |
+| 场景对齐 + 合成数据 | ✅ | `sim/`、`data/datasets/v2`（139 集 @128）、`data/datasets/v3_256`（10 集 @256） |
+| 选开源 VLA 基线并后训练 | ✅（能训练、能评测）／⚠️（未收敛） | SmolVLA 8000 步、π0-LoRA 2000 步 |
+| 随机初始位姿评测、评分与原任务一致 | ✅ | `eval/run_eval.py`、`sim/env.py::score`、`analysis/rubric_audit.md` |
+| 记录过程、保留交付物 | ⚠️ | π0 权重丢失、SmolVLA 2000 步后日志丢失（见 §7） |
+| README + 一键命令 | ✅ | 根目录 `README.md`、`scripts/run_all.sh` |
+| 代码 / 数据集 / 训练产物 / 评测 / 总结 / 录屏 | ⚠️ | 录屏为「专家 vs 未收敛策略」对照，见 §7 |
+
+## 2. 场景与环境
+
+| 项 | 值 |
+| --- | --- |
+| 机器人 | Franka Panda（MotrixSim 仓库自带 `assets/franka_emika_panda`） |
+| 桌面 | 0.42×0.50 m，台面高 0.40 m |
+| 方块 | 4.2 cm 立方，50 g，黄（目标）/ 橙（基底）/ 蓝（干扰），最小间距 0.10 m |
+| 相机 | `front_cam`（第三人称，fovy 50°）+ `wrist_cam`（手部，fovy 78°） |
+| 物理 | `timestep=0.002`（500 Hz），控制 10 Hz（`frame_skip=50`），单回合上限 150 步 |
+| 渲染 | Mesa lavapipe 软件光栅化（`VK_ICD_FILENAMES=.../lvp_icd.json`、`WGPU_BACKEND=vulkan`） |
+
+**机械臂偏差**：原任务为 **UR5 单臂 + Robotiq 夹爪**。任务书允许「机械臂使用仓库已有模型」，MotrixSim 发行包不含 UR5 MJCF，
+故用 Panda 替代，其余（桌面几何、方块尺寸、双视角、动作空间、评分）对齐。
+影响：7-DOF 冗余臂的动作分布、可达空间与 UR5 不同，**数据与策略不能直接迁移到真机 UR5**。
+
+## 3. 数据
+
+| 数据集 | 规模 | 分辨率 | 说明 |
+| --- | --- | --- | --- |
+| `v2` | 139 集 / 11,847 帧 | 128×128 | 主训练集，专家成功率 99.3%（140 集请求，1 集被质检丢弃） |
+| `v3_256` | 10 集 | 256×256 | 分辨率对照小样本，10/10 通过质检 |
+
+每个 episode 一个 HDF5：`images/front`、`images/wrist`（uint8）、`proprio`（21 维）、`actions`（7 维）、`phases`（专家阶段），
+属性含 `instruction`、`score`、`success`、`stages`、`init_blocks`/`final_blocks`（特权真值）。详见 `docs/DATA_CARD.md`。
+
+采集脚本 `data/collect.py` 的可复现性已逐字段核对：同一 seed 下 `actions` / `proprio` / `phases` 与 v2 原始文件
+**max|Δ| = 0.0**，`init_blocks` 完全一致，双路图像平均差异 0.2% 灰度（软件光栅非确定性）。
+
+## 4. 方法
+
+**动作空间**：末端增量 `[dx,dy,dz,dRx,dRy,dRz,gripper]`（归一化），`action_pos_scale=0.020 m`、`action_rot_scale=0.10 rad`，
+DLS-IK（12 次迭代、阻尼 0.06）转 7 个关节位置目标。与 OpenVLA / π0 的 delta-EE 约定一致。
+
+**脚本专家**：`PREGRASP → DESCEND → CLOSE → LIFT → TRANSFER → PLACE → OPEN → RETREAT → DONE` 状态机，
+用特权方块位姿计算路点，`TRANSFER` 结束前重新读取橙块位置以修正漂移。
+
+**抓持模型**：本构建下平行夹爪的接触摩擦无法稳定持有 50 g 方块（`docs/NOTES_DEBUG.md` §6），
+抓取以「指间闭合 + 刚性相对约束」实现；放置仍是真实物理（自由落体 + 接触 + 稳定性判定）。
+
+**开源基线**：
+
+| 模型 | 训练配置 |
+| --- | --- |
+| SmolVLA | `lerobot==0.4.4`，冻结视觉编码器、只训 action expert（约 100 M / 450 M），bf16，batch 16，lr 1e-4，8000 步（约 45 min / 4090） |
+| π0 | `lerobot/pi0_base` + LoRA r=32（2.77 M 可训），2000 步（约 75 min / 4090） |
+
+**内部对照**：MiniVLA（2–5 M 参数，flow-matching 动作头，`models/minivla.py`），用于消融与可行性对照，
+**不计入开源基线判定**。
+
+## 5. 结果（官方口径，20 回合 / 随机初始位姿 / replan=8）
+
+| 模型 | 类型 | SR | 平均分 | 抓取率 | 叠放率 | 旧口径均分 |
+| --- | --- | --- | --- | --- | --- | --- |
+| MiniVLA | 内部对照 | 10% | 3.50 ± 3.20 | 60% | 10% | 2.38 |
+| MiniVLA-big（v2） | 内部对照 | 10% | 3.25 ± 3.27 | 55% | 10% | 2.52 |
+| MiniVLA-big70 | 内部对照 | 5% | 4.00 ± 2.55 | 75% | 5% | 2.33 |
+| MiniVLA-big + 位置编码 | 内部对照 | 5% | 3.75 ± 2.68 | 70% | 5% | 2.67 |
+| **SmolVLA 8000 步** | **开源基线** | 0% | 0.00 | 0% | 0% | 0.00 |
+| SmolVLA 零样本 | 开源基线 | 0% | 0.00 | 0% | 0% | 0.00 |
+| π0-LoRA 2000 步 | 开源基线 | 0% | 1.00 ± 2.00 | 20% | 0% | 0.70 |
+
+（旧口径 = 2.5×4 阶段 − 0.5×重试；`smolvla_smoke` 只有 1 回合、属冒烟测试，未列入。）
+
+## 6. 诊断：为什么 0 分
+
+### 6.1 失败归因（`analysis/attribution.md`）
+
+以黄块中心为参考点，比较策略的末端轨迹与专家（`proprio[:,15:18]`）：
+
+| 对象 | 到方块最小 xy 距离（中位） | 进入 3 cm 比例 | 最低末端 z |
+| --- | --- | --- | --- |
+| 脚本专家 | 1.4 mm | 100% | 0.419 m |
+| SmolVLA 8000 | 77 mm | 30% | 0.418 m |
+| SmolVLA 零样本 | 137 mm | 0% | 0.623 m |
+| π0-LoRA | 86 mm | 20% | 0.409 m |
+| MiniVLA（内部） | 63 mm | 35% | 0.410 m |
+
+SmolVLA 8000 的 20 回合分类：**12 个从未靠近**（全程 >5 cm，且越走越远）、6 个到位但未建立抓持、2 个擦边。
+零样本连下降都没有（末端最低 0.623 m，台面 0.44 m）。
+
+→ **第一个断点在接近/定位**：策略没有学会把夹爪送到目标块上方；夹爪、放置阶段根本没被考到。
+
+### 6.2 评分口径审计（`analysis/rubric_audit.md`）
+
+| 检查 | 结果 |
+| --- | --- |
+| 假阴性（真的叠上却没给分） | **0 / 141 回合** |
+| 假阳性（没叠上却给分） | 0 |
+| 容差放宽 2 倍带来的额外成功 | 最多 1 个（SmolVLA 两组均为 0） |
+| 正确示范的落点误差 | 中位 2.0 mm，容差 21/13 mm ≈ 11 倍余量 |
+| 抓取成功但放置失败回合的偏差 | 中位 97–254 mm，比容差大一个数量级 |
+
+→ **评分口径不是 0 分的原因**，无需放宽。
+
+### 6.3 分辨率探针（`analysis/resolution_probe.json`）
+
+| 相机 | 方块在 128×128 | 方块在 256×256 |
+| --- | --- | --- |
+| front | 7×6 px（33 px 面积） | 15×13 px（159 px） |
+| wrist | 46×32 px（1254 px） | 155×151 px（5173 px） |
+
+→ 第三人称视图里目标块只有个位数像素，属于**合理怀疑对象**；但腕部视图在 128 时已有 1254 像素，
+所以「分辨率低」不能单独解释 0 分，需要**用 256 数据重训**才能定论（尚未完成，见 §7）。
+
+### 6.4 结论
+
+当前 0 分的主因是**视觉-动作映射没有学到朝目标收敛**（欠拟合 / 观测分辨率不足 / 视角与归一化对齐可能存在偏差），
+而不是评分口径、不是夹爪模型。下一步优先级：256px 数据重训 → 检查训练/推理的视角与 action 归一化是否一致 → 重录 Demo。
+
+## 7. 局限与未完成项
+
+1. **π0-LoRA 权重缺失**（128 MB），需重训约 75 分钟；目前 `pi0_lora_r32` 只有评测记录，无 checkpoint。
+2. **SmolVLA 2000 步之后的训练日志丢失**，loss 曲线只有前 2000 步。
+3. **开源基线未收敛**：SmolVLA 0/20；256px 重训尚未执行。
+4. **机械臂是 Panda 而非 UR5**，数据与策略不能直接上真机。
+5. **抓持为刚性约束**，演示中不含真实接触滑移噪声，策略学到的抓取比真机"容易"。
+6. **渲染为软件光栅**，单回合评测约 15 s 策略时间但需 3–4 min 墙钟（CPU）。
+7. **Demo 录屏**：`outputs/demo/demo.mp4` 是专家 vs 未收敛策略的对照，不代表策略已达标。
+
+## 8. 复现步骤
+
+```bash
+pip install -r requirements.txt                      # Python 3.11
+sudo apt-get install -y mesa-vulkan-drivers ffmpeg
+bash scripts/run_all.sh --quick                      # 冒烟：8 集 / 300 步 / 4 回合
+bash scripts/run_all.sh                              # 全流程（MiniVLA 后端）
+bash scripts/run_all.sh --backend smolvla --device cuda --train-steps 8000   # 开源基线（需 GPU）
+```
+
+数据与权重在 GitHub Release（见 `README.md` §6）；`data/collect.py` 可在无权重情况下从零重采。
+
+## 9. 交付物清单
+
+| 交付物 | 位置 | 状态 |
+| --- | --- | --- |
+| 代码（README + 一键命令） | 本仓库 | ✅ |
+| 合成数据集 + 数据卡 | `data/datasets/v2`、`data/datasets/v3_256`、`docs/DATA_CARD.md` | ✅ |
+| 训练产物 | Release `09/10/04`（SmolVLA 三档）、`06`（MiniVLA） | ⚠️ 缺 π0 |
+| 评测结果（20 回合、得分、成功/失败视频） | `outputs/eval/`、Release `12_outputs_full.tgz` | ✅ |
+| 总结文档 | 本文件 + `docs/METHOD.md`、`LIMITATIONS.md` | ✅ |
+| Demo 录屏 | `outputs/demo/demo.mp4` | ⚠️ 策略未达标 |

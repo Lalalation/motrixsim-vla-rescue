@@ -1,0 +1,80 @@
+{
+  "128": {
+    "file": "data/datasets/v2/episodes/ep_00000.hdf5",
+    "shape": [
+      128,
+      128
+    ],
+    "front": {
+      "yellow": {
+        "area_px": 59,
+        "bbox_w": 9,
+        "bbox_h": 13,
+        "size_px": 13,
+        "frame": 65
+      },
+      "orange": {
+        "area_px": 49,
+        "bbox_w": 8,
+        "bbox_h": 7,
+        "size_px": 8,
+        "frame": 71
+      }
+    },
+    "wrist": {
+      "yellow": {
+        "area_px": 1254,
+        "bbox_w": 46,
+        "bbox_h": 32,
+        "size_px": 46,
+        "frame": 75
+      },
+      "orange": {
+        "area_px": 577,
+        "bbox_w": 34,
+        "bbox_h": 19,
+        "size_px": 34,
+        "frame": 72
+      }
+    }
+  },
+  "256": {
+    "file": "data/datasets/v3_256/episodes/ep_00000.hdf5",
+    "shape": [
+      256,
+      256
+    ],
+    "front": {
+      "yellow": {
+        "area_px": 242,
+        "bbox_w": 19,
+        "bbox_h": 43,
+        "size_px": 43,
+        "frame": 61
+      },
+      "orange": {
+        "area_px": 215,
+        "bbox_w": 17,
+        "bbox_h": 15,
+        "size_px": 17,
+        "frame": 71
+      }
+    },
+    "wrist": {
+      "yellow": {
+        "area_px": 5173,
+        "bbox_w": 155,
+        "bbox_h": 151,
+        "size_px": 155,
+        "frame": 53
+      },
+      "orange": {
+        "area_px": 2220,
+        "bbox_w": 67,
+        "bbox_h": 39,
+        "size_px": 67,
+        "frame": 71
+      }
+    }
+  }
+}

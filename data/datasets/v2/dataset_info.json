@@ -1,0 +1,1969 @@
+{
+  "name": "v2",
+  "num_requested": 140,
+  "num_kept": 139,
+  "keep_rate": 0.9929,
+  "img_size": 128,
+  "control_hz": 10,
+  "cams": [
+    "front_cam",
+    "wrist_cam"
+  ],
+  "state_dim": 21,
+  "action_dim": 7,
+  "domain_randomisation": false,
+  "random_init": true,
+  "action_noise": 0.0,
+  "sources": [
+    "v1",
+    "v1b"
+  ],
+  "episodes": [
+    {
+      "seed": 0,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 90,
+      "wall_time": 24.4,
+      "source": "v1/ep_00000.hdf5"
+    },
+    {
+      "seed": 1,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.8,
+      "source": "v1/ep_00001.hdf5"
+    },
+    {
+      "seed": 2,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 82,
+      "wall_time": 20.0,
+      "source": "v1/ep_00002.hdf5"
+    },
+    {
+      "seed": 3,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 89,
+      "wall_time": 21.4,
+      "source": "v1/ep_00003.hdf5"
+    },
+    {
+      "seed": 4,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 91,
+      "wall_time": 21.2,
+      "source": "v1/ep_00004.hdf5"
+    },
+    {
+      "seed": 5,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 18.9,
+      "source": "v1/ep_00005.hdf5"
+    },
+    {
+      "seed": 6,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 71,
+      "wall_time": 19.7,
+      "source": "v1/ep_00006.hdf5"
+    },
+    {
+      "seed": 7,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 96,
+      "wall_time": 22.7,
+      "source": "v1/ep_00007.hdf5"
+    },
+    {
+      "seed": 8,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 73,
+      "wall_time": 20.0,
+      "source": "v1/ep_00008.hdf5"
+    },
+    {
+      "seed": 9,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 20.2,
+      "source": "v1/ep_00009.hdf5"
+    },
+    {
+      "seed": 10,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 93,
+      "wall_time": 24.6,
+      "source": "v1/ep_00010.hdf5"
+    },
+    {
+      "seed": 11,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 75,
+      "wall_time": 22.1,
+      "source": "v1/ep_00011.hdf5"
+    },
+    {
+      "seed": 12,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 84,
+      "wall_time": 22.7,
+      "source": "v1/ep_00012.hdf5"
+    },
+    {
+      "seed": 13,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 93,
+      "wall_time": 26.1,
+      "source": "v1/ep_00013.hdf5"
+    },
+    {
+      "seed": 14,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 77,
+      "wall_time": 19.8,
+      "source": "v1/ep_00014.hdf5"
+    },
+    {
+      "seed": 15,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 82,
+      "wall_time": 20.9,
+      "source": "v1/ep_00015.hdf5"
+    },
+    {
+      "seed": 16,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.8,
+      "source": "v1/ep_00016.hdf5"
+    },
+    {
+      "seed": 17,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 70,
+      "wall_time": 19.6,
+      "source": "v1/ep_00017.hdf5"
+    },
+    {
+      "seed": 18,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 98,
+      "wall_time": 28.4,
+      "source": "v1/ep_00018.hdf5"
+    },
+    {
+      "seed": 19,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 97,
+      "wall_time": 28.4,
+      "source": "v1/ep_00019.hdf5"
+    },
+    {
+      "seed": 20,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 73,
+      "wall_time": 18.5,
+      "source": "v1/ep_00020.hdf5"
+    },
+    {
+      "seed": 21,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 84,
+      "wall_time": 21.9,
+      "source": "v1/ep_00021.hdf5"
+    },
+    {
+      "seed": 22,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 96,
+      "wall_time": 25.3,
+      "source": "v1/ep_00022.hdf5"
+    },
+    {
+      "seed": 23,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 91,
+      "wall_time": 24.2,
+      "source": "v1/ep_00023.hdf5"
+    },
+    {
+      "seed": 24,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 70,
+      "wall_time": 19.1,
+      "source": "v1/ep_00024.hdf5"
+    },
+    {
+      "seed": 25,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 20.5,
+      "source": "v1/ep_00025.hdf5"
+    },
+    {
+      "seed": 26,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 77,
+      "wall_time": 21.1,
+      "source": "v1/ep_00026.hdf5"
+    },
+    {
+      "seed": 27,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 82,
+      "wall_time": 20.3,
+      "source": "v1/ep_00027.hdf5"
+    },
+    {
+      "seed": 28,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 103,
+      "wall_time": 24.5,
+      "source": "v1/ep_00028.hdf5"
+    },
+    {
+      "seed": 29,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 80,
+      "wall_time": 21.9,
+      "source": "v1/ep_00029.hdf5"
+    },
+    {
+      "seed": 30,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 71,
+      "wall_time": 19.4,
+      "source": "v1/ep_00030.hdf5"
+    },
+    {
+      "seed": 31,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 20.7,
+      "source": "v1/ep_00031.hdf5"
+    },
+    {
+      "seed": 32,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 99,
+      "wall_time": 24.9,
+      "source": "v1/ep_00032.hdf5"
+    },
+    {
+      "seed": 33,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 83,
+      "wall_time": 23.0,
+      "source": "v1/ep_00033.hdf5"
+    },
+    {
+      "seed": 34,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 83,
+      "wall_time": 22.4,
+      "source": "v1/ep_00034.hdf5"
+    },
+    {
+      "seed": 35,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 91,
+      "wall_time": 23.1,
+      "source": "v1/ep_00035.hdf5"
+    },
+    {
+      "seed": 36,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 90,
+      "wall_time": 23.4,
+      "source": "v1/ep_00036.hdf5"
+    },
+    {
+      "seed": 37,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 73,
+      "wall_time": 19.6,
+      "source": "v1/ep_00037.hdf5"
+    },
+    {
+      "seed": 38,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 80,
+      "wall_time": 21.9,
+      "source": "v1/ep_00038.hdf5"
+    },
+    {
+      "seed": 39,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 83,
+      "wall_time": 20.7,
+      "source": "v1/ep_00039.hdf5"
+    },
+    {
+      "seed": 40,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 108,
+      "wall_time": 27.2,
+      "source": "v1/ep_00040.hdf5"
+    },
+    {
+      "seed": 41,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 86,
+      "wall_time": 23.5,
+      "source": "v1/ep_00041.hdf5"
+    },
+    {
+      "seed": 42,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 94,
+      "wall_time": 25.0,
+      "source": "v1/ep_00042.hdf5"
+    },
+    {
+      "seed": 43,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 97,
+      "wall_time": 23.6,
+      "source": "v1/ep_00043.hdf5"
+    },
+    {
+      "seed": 44,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 87,
+      "wall_time": 22.5,
+      "source": "v1/ep_00044.hdf5"
+    },
+    {
+      "seed": 45,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 73,
+      "wall_time": 20.5,
+      "source": "v1/ep_00045.hdf5"
+    },
+    {
+      "seed": 46,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 86,
+      "wall_time": 23.3,
+      "source": "v1/ep_00046.hdf5"
+    },
+    {
+      "seed": 47,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 89,
+      "wall_time": 24.1,
+      "source": "v1/ep_00047.hdf5"
+    },
+    {
+      "seed": 48,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.7,
+      "source": "v1/ep_00048.hdf5"
+    },
+    {
+      "seed": 49,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 79,
+      "wall_time": 20.9,
+      "source": "v1/ep_00049.hdf5"
+    },
+    {
+      "seed": 50,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 86,
+      "wall_time": 22.6,
+      "source": "v1/ep_00050.hdf5"
+    },
+    {
+      "seed": 51,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 88,
+      "wall_time": 24.6,
+      "source": "v1/ep_00051.hdf5"
+    },
+    {
+      "seed": 52,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 19.4,
+      "source": "v1/ep_00052.hdf5"
+    },
+    {
+      "seed": 53,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 84,
+      "wall_time": 19.6,
+      "source": "v1/ep_00053.hdf5"
+    },
+    {
+      "seed": 54,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 98,
+      "wall_time": 23.8,
+      "source": "v1/ep_00054.hdf5"
+    },
+    {
+      "seed": 55,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 90,
+      "wall_time": 21.5,
+      "source": "v1/ep_00055.hdf5"
+    },
+    {
+      "seed": 56,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 100,
+      "wall_time": 24.3,
+      "source": "v1/ep_00056.hdf5"
+    },
+    {
+      "seed": 57,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 72,
+      "wall_time": 19.0,
+      "source": "v1/ep_00057.hdf5"
+    },
+    {
+      "seed": 58,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 94,
+      "wall_time": 24.2,
+      "source": "v1/ep_00058.hdf5"
+    },
+    {
+      "seed": 59,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 82,
+      "wall_time": 21.3,
+      "source": "v1/ep_00059.hdf5"
+    },
+    {
+      "seed": 60,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 107,
+      "wall_time": 26.0,
+      "source": "v1/ep_00060.hdf5"
+    },
+    {
+      "seed": 61,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 73,
+      "wall_time": 18.9,
+      "source": "v1/ep_00061.hdf5"
+    },
+    {
+      "seed": 62,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 101,
+      "wall_time": 23.4,
+      "source": "v1/ep_00062.hdf5"
+    },
+    {
+      "seed": 63,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 89,
+      "wall_time": 24.7,
+      "source": "v1/ep_00063.hdf5"
+    },
+    {
+      "seed": 64,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 86,
+      "wall_time": 20.5,
+      "source": "v1/ep_00064.hdf5"
+    },
+    {
+      "seed": 65,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 75,
+      "wall_time": 18.0,
+      "source": "v1/ep_00065.hdf5"
+    },
+    {
+      "seed": 66,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 81,
+      "wall_time": 21.7,
+      "source": "v1/ep_00066.hdf5"
+    },
+    {
+      "seed": 67,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 69,
+      "wall_time": 16.9,
+      "source": "v1/ep_00067.hdf5"
+    },
+    {
+      "seed": 68,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.5,
+      "source": "v1/ep_00068.hdf5"
+    },
+    {
+      "seed": 69,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 72,
+      "wall_time": 19.1,
+      "source": "v1/ep_00069.hdf5"
+    },
+    {
+      "seed": 1000,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 21.1,
+      "source": "v1b/ep_01000.hdf5"
+    },
+    {
+      "seed": 1001,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 90,
+      "wall_time": 20.8,
+      "source": "v1b/ep_01001.hdf5"
+    },
+    {
+      "seed": 1002,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 84,
+      "wall_time": 21.9,
+      "source": "v1b/ep_01002.hdf5"
+    },
+    {
+      "seed": 1003,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 100,
+      "wall_time": 25.1,
+      "source": "v1b/ep_01003.hdf5"
+    },
+    {
+      "seed": 1004,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 96,
+      "wall_time": 24.0,
+      "source": "v1b/ep_01004.hdf5"
+    },
+    {
+      "seed": 1005,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 95,
+      "wall_time": 24.2,
+      "source": "v1b/ep_01005.hdf5"
+    },
+    {
+      "seed": 1006,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 24.1,
+      "source": "v1b/ep_01006.hdf5"
+    },
+    {
+      "seed": 1007,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 93,
+      "wall_time": 23.9,
+      "source": "v1b/ep_01007.hdf5"
+    },
+    {
+      "seed": 1009,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 18.9,
+      "source": "v1b/ep_01009.hdf5"
+    },
+    {
+      "seed": 1010,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 20.4,
+      "source": "v1b/ep_01010.hdf5"
+    },
+    {
+      "seed": 1011,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 99,
+      "wall_time": 25.0,
+      "source": "v1b/ep_01011.hdf5"
+    },
+    {
+      "seed": 1012,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 93,
+      "wall_time": 23.8,
+      "source": "v1b/ep_01012.hdf5"
+    },
+    {
+      "seed": 1013,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 20.9,
+      "source": "v1b/ep_01013.hdf5"
+    },
+    {
+      "seed": 1014,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 91,
+      "wall_time": 23.7,
+      "source": "v1b/ep_01014.hdf5"
+    },
+    {
+      "seed": 1015,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 87,
+      "wall_time": 20.6,
+      "source": "v1b/ep_01015.hdf5"
+    },
+    {
+      "seed": 1016,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 80,
+      "wall_time": 21.3,
+      "source": "v1b/ep_01016.hdf5"
+    },
+    {
+      "seed": 1017,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 77,
+      "wall_time": 18.2,
+      "source": "v1b/ep_01017.hdf5"
+    },
+    {
+      "seed": 1018,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 70,
+      "wall_time": 20.4,
+      "source": "v1b/ep_01018.hdf5"
+    },
+    {
+      "seed": 1019,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 75,
+      "wall_time": 19.4,
+      "source": "v1b/ep_01019.hdf5"
+    },
+    {
+      "seed": 1020,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 74,
+      "wall_time": 19.0,
+      "source": "v1b/ep_01020.hdf5"
+    },
+    {
+      "seed": 1021,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 114,
+      "wall_time": 26.0,
+      "source": "v1b/ep_01021.hdf5"
+    },
+    {
+      "seed": 1022,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 75,
+      "wall_time": 20.3,
+      "source": "v1b/ep_01022.hdf5"
+    },
+    {
+      "seed": 1023,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 97,
+      "wall_time": 23.6,
+      "source": "v1b/ep_01023.hdf5"
+    },
+    {
+      "seed": 1024,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 103,
+      "wall_time": 22.7,
+      "source": "v1b/ep_01024.hdf5"
+    },
+    {
+      "seed": 1025,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 91,
+      "wall_time": 23.5,
+      "source": "v1b/ep_01025.hdf5"
+    },
+    {
+      "seed": 1026,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 73,
+      "wall_time": 20.4,
+      "source": "v1b/ep_01026.hdf5"
+    },
+    {
+      "seed": 1027,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 105,
+      "wall_time": 26.5,
+      "source": "v1b/ep_01027.hdf5"
+    },
+    {
+      "seed": 1028,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 20.0,
+      "source": "v1b/ep_01028.hdf5"
+    },
+    {
+      "seed": 1029,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 82,
+      "wall_time": 20.9,
+      "source": "v1b/ep_01029.hdf5"
+    },
+    {
+      "seed": 1030,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 93,
+      "wall_time": 21.6,
+      "source": "v1b/ep_01030.hdf5"
+    },
+    {
+      "seed": 1031,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 20.1,
+      "source": "v1b/ep_01031.hdf5"
+    },
+    {
+      "seed": 1032,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 80,
+      "wall_time": 20.8,
+      "source": "v1b/ep_01032.hdf5"
+    },
+    {
+      "seed": 1033,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 22.2,
+      "source": "v1b/ep_01033.hdf5"
+    },
+    {
+      "seed": 1034,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 91,
+      "wall_time": 23.1,
+      "source": "v1b/ep_01034.hdf5"
+    },
+    {
+      "seed": 1035,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 74,
+      "wall_time": 17.6,
+      "source": "v1b/ep_01035.hdf5"
+    },
+    {
+      "seed": 1036,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 89,
+      "wall_time": 21.9,
+      "source": "v1b/ep_01036.hdf5"
+    },
+    {
+      "seed": 1037,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 79,
+      "wall_time": 20.9,
+      "source": "v1b/ep_01037.hdf5"
+    },
+    {
+      "seed": 1038,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 71,
+      "wall_time": 17.4,
+      "source": "v1b/ep_01038.hdf5"
+    },
+    {
+      "seed": 1039,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 79,
+      "wall_time": 19.3,
+      "source": "v1b/ep_01039.hdf5"
+    },
+    {
+      "seed": 1040,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 90,
+      "wall_time": 23.3,
+      "source": "v1b/ep_01040.hdf5"
+    },
+    {
+      "seed": 1041,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 89,
+      "wall_time": 20.7,
+      "source": "v1b/ep_01041.hdf5"
+    },
+    {
+      "seed": 1042,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 71,
+      "wall_time": 17.6,
+      "source": "v1b/ep_01042.hdf5"
+    },
+    {
+      "seed": 1043,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 93,
+      "wall_time": 22.6,
+      "source": "v1b/ep_01043.hdf5"
+    },
+    {
+      "seed": 1044,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 94,
+      "wall_time": 22.8,
+      "source": "v1b/ep_01044.hdf5"
+    },
+    {
+      "seed": 1045,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 21.9,
+      "source": "v1b/ep_01045.hdf5"
+    },
+    {
+      "seed": 1046,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 18.1,
+      "source": "v1b/ep_01046.hdf5"
+    },
+    {
+      "seed": 1047,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 77,
+      "wall_time": 18.2,
+      "source": "v1b/ep_01047.hdf5"
+    },
+    {
+      "seed": 1048,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 75,
+      "wall_time": 20.1,
+      "source": "v1b/ep_01048.hdf5"
+    },
+    {
+      "seed": 1049,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 21.6,
+      "source": "v1b/ep_01049.hdf5"
+    },
+    {
+      "seed": 1050,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 108,
+      "wall_time": 25.3,
+      "source": "v1b/ep_01050.hdf5"
+    },
+    {
+      "seed": 1051,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 81,
+      "wall_time": 19.2,
+      "source": "v1b/ep_01051.hdf5"
+    },
+    {
+      "seed": 1052,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 102,
+      "wall_time": 25.7,
+      "source": "v1b/ep_01052.hdf5"
+    },
+    {
+      "seed": 1053,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 20.5,
+      "source": "v1b/ep_01053.hdf5"
+    },
+    {
+      "seed": 1054,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 77,
+      "wall_time": 17.9,
+      "source": "v1b/ep_01054.hdf5"
+    },
+    {
+      "seed": 1055,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 87,
+      "wall_time": 20.9,
+      "source": "v1b/ep_01055.hdf5"
+    },
+    {
+      "seed": 1056,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 92,
+      "wall_time": 22.4,
+      "source": "v1b/ep_01056.hdf5"
+    },
+    {
+      "seed": 1057,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 85,
+      "wall_time": 21.8,
+      "source": "v1b/ep_01057.hdf5"
+    },
+    {
+      "seed": 1058,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.8,
+      "source": "v1b/ep_01058.hdf5"
+    },
+    {
+      "seed": 1059,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 100,
+      "wall_time": 22.1,
+      "source": "v1b/ep_01059.hdf5"
+    },
+    {
+      "seed": 1060,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 97,
+      "wall_time": 21.7,
+      "source": "v1b/ep_01060.hdf5"
+    },
+    {
+      "seed": 1061,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.3,
+      "source": "v1b/ep_01061.hdf5"
+    },
+    {
+      "seed": 1062,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 79,
+      "wall_time": 19.8,
+      "source": "v1b/ep_01062.hdf5"
+    },
+    {
+      "seed": 1063,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 76,
+      "wall_time": 19.8,
+      "source": "v1b/ep_01063.hdf5"
+    },
+    {
+      "seed": 1064,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 102,
+      "wall_time": 25.6,
+      "source": "v1b/ep_01064.hdf5"
+    },
+    {
+      "seed": 1065,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 90,
+      "wall_time": 21.1,
+      "source": "v1b/ep_01065.hdf5"
+    },
+    {
+      "seed": 1066,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 78,
+      "wall_time": 18.7,
+      "source": "v1b/ep_01066.hdf5"
+    },
+    {
+      "seed": 1067,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 80,
+      "wall_time": 20.3,
+      "source": "v1b/ep_01067.hdf5"
+    },
+    {
+      "seed": 1068,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 98,
+      "wall_time": 24.5,
+      "source": "v1b/ep_01068.hdf5"
+    },
+    {
+      "seed": 1069,
+      "kept": true,
+      "score": 10.0,
+      "stages": {
+        "grasp": true,
+        "grasp_color": true,
+        "place": true,
+        "place_color": true
+      },
+      "steps": 96,
+      "wall_time": 24.9,
+      "source": "v1b/ep_01069.hdf5"
+    }
+  ]
+}
