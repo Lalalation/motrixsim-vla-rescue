@@ -1,0 +1,285 @@
+{
+  "rows": [
+    {
+      "field": "observation.state",
+      "dim": 0,
+      "name": "joint_pos_0",
+      "std": 0.3396202504948526,
+      "range": 1.633194625377655,
+      "z_min": -2.5036163044964477,
+      "z_max": 2.305268392449526,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 1,
+      "name": "joint_pos_1",
+      "std": 0.04818584189311665,
+      "range": 0.23108017444610596,
+      "z_min": -2.3976695063356677,
+      "z_max": 2.397933628682209,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 2,
+      "name": "joint_pos_2",
+      "std": 0.10319015550111735,
+      "range": 0.5310230255126953,
+      "z_min": -2.8713991196125592,
+      "z_max": 2.274663728475167,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 3,
+      "name": "joint_pos_3",
+      "std": 0.3362877795938182,
+      "range": 1.4522318840026855,
+      "z_min": -1.8693575545382803,
+      "z_max": 2.4490624777232224,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 4,
+      "name": "joint_pos_4",
+      "std": 0.09316562837484355,
+      "range": 0.525658369064331,
+      "z_min": -3.2038199082573957,
+      "z_max": 2.438372155852254,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 5,
+      "name": "joint_pos_5",
+      "std": 0.06427082839772708,
+      "range": 0.3132805824279785,
+      "z_min": -2.2725461049581006,
+      "z_max": 2.601836102927952,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 6,
+      "name": "joint_pos_6",
+      "std": 0.24319807635220395,
+      "range": 1.221655011177063,
+      "z_min": -2.192248136048358,
+      "z_max": 2.8310441099307573,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 7,
+      "name": "joint_vel_0",
+      "std": 0.00021448660418045377,
+      "range": 0.007145578972995281,
+      "z_min": -9.366899336212368,
+      "z_max": 23.94790370381105,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 8,
+      "name": "joint_vel_1",
+      "std": 0.006161013696875688,
+      "range": 0.027166116051375866,
+      "z_min": -1.8778432165085255,
+      "z_max": 2.5315149488778097,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 9,
+      "name": "joint_vel_2",
+      "std": 0.0033089030127968033,
+      "range": 0.04160963138565421,
+      "z_min": -1.618606758657951,
+      "z_max": 10.956446431095188,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 10,
+      "name": "joint_vel_3",
+      "std": 0.0019645956088723913,
+      "range": 0.013362421188503504,
+      "z_min": -3.3981229899248775,
+      "z_max": 3.4034911072241347,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 11,
+      "name": "joint_vel_4",
+      "std": 0.00022971937281923997,
+      "range": 0.018788644578307867,
+      "z_min": -17.365431846565258,
+      "z_max": 64.42412010860288,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 12,
+      "name": "joint_vel_5",
+      "std": 0.0004309405505399999,
+      "range": 0.014392643701285124,
+      "z_min": -4.825730609453022,
+      "z_max": 28.572481007555613,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 13,
+      "name": "joint_vel_6",
+      "std": 2.298002912232311e-05,
+      "range": 0.00107830177876167,
+      "z_min": -28.77014061381199,
+      "z_max": 18.1532889876846,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 14,
+      "name": "gripper_width",
+      "std": 0.02416002770550162,
+      "range": 0.056000009179115295,
+      "z_min": -1.340330102062087,
+      "z_max": 0.9775484145409054,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 15,
+      "name": "ee_x",
+      "std": 0.09456214565877832,
+      "range": 0.35793203115463257,
+      "z_min": -1.8768570955585715,
+      "z_max": 1.908294231762281,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 16,
+      "name": "ee_y",
+      "std": 0.11556814994107166,
+      "range": 0.46448612213134766,
+      "z_min": -1.9616667425998309,
+      "z_max": 2.057486651896747,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 17,
+      "name": "ee_z",
+      "std": 0.04888288397936491,
+      "range": 0.19537389278411865,
+      "z_min": -1.9314684515314484,
+      "z_max": 2.0653066337231873,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 18,
+      "name": "ee_rotvec_x",
+      "std": 2.4808829510145873,
+      "range": 6.2831573486328125,
+      "z_min": -0.4905425999853045,
+      "z_max": 2.0420869003557893,
+      "near_zero_var": false
+    },
+    {
+      "field": "observation.state",
+      "dim": 19,
+      "name": "ee_rotvec_y",
+      "std": 0.0003574710050390354,
+      "range": 0.0033366611460223794,
+      "z_min": -4.652612456232475,
+      "z_max": 4.681462472888056,
+      "near_zero_var": true
+    },
+    {
+      "field": "observation.state",
+      "dim": 20,
+      "name": "ee_rotvec_z",
+      "std": 0.008111264293182992,
+      "range": 0.026134351268410683,
+      "z_min": -2.260624140107777,
+      "z_max": 0.9613583183327601,
+      "near_zero_var": true
+    },
+    {
+      "field": "action",
+      "dim": 0,
+      "name": "dX",
+      "std": 0.24455483050990595,
+      "range": 1.2959308624267578,
+      "z_min": -2.8100561758852085,
+      "z_max": 2.4890861870961056,
+      "near_zero_var": false
+    },
+    {
+      "field": "action",
+      "dim": 1,
+      "name": "dY",
+      "std": 0.28508808591599244,
+      "range": 1.292618751525879,
+      "z_min": -2.28290218965521,
+      "z_max": 2.2512008310749434,
+      "near_zero_var": false
+    },
+    {
+      "field": "action",
+      "dim": 2,
+      "name": "dZ",
+      "std": 0.40456386624687635,
+      "range": 1.2999999523162842,
+      "z_min": -1.5171754186241317,
+      "z_max": 1.6961613639618527,
+      "near_zero_var": false
+    },
+    {
+      "field": "action",
+      "dim": 3,
+      "name": "dRx",
+      "std": 0.002219263164662731,
+      "range": 0.02060980722308159,
+      "z_min": -9.177819564589987,
+      "z_max": 0.10895973732021849,
+      "near_zero_var": true
+    },
+    {
+      "field": "action",
+      "dim": 4,
+      "name": "dRy",
+      "std": 0.0052815550467778215,
+      "range": 0.049048565328121185,
+      "z_min": -9.17780616618984,
+      "z_max": 0.10895973773552194,
+      "near_zero_var": true
+    },
+    {
+      "field": "action",
+      "dim": 5,
+      "name": "dRz",
+      "std": 7.417106183442235e-05,
+      "range": 0.0006888015777803957,
+      "z_min": -9.177702212792884,
+      "z_max": 0.10895973790238092,
+      "near_zero_var": true
+    },
+    {
+      "field": "action",
+      "dim": 6,
+      "name": "gripper",
+      "std": 0.95737365698886,
+      "range": 2.0,
+      "z_min": -1.00678841889142,
+      "z_max": 1.0822600789442292,
+      "near_zero_var": false
+    }
+  ],
+  "n_near_zero": 12
+}

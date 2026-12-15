@@ -33,6 +33,7 @@ OUT_EVAL=
 QUICK=0
 DOMAIN_RAND=0
 OVERWRITE=0
+LEROBOT_DIR=
 
 PY=${PY:-}
 PY_SMOLVLA=${PY_SMOLVLA:-}
@@ -63,6 +64,7 @@ usage() {
   --stage S        执行阶段：check|collect|qc|convert|train|eval|report|all（默认 all）
   --backend B      训练后端：minivla|smolvla|none（默认 minivla）
   --dataset D      数据集目录（默认 data/datasets/v2）
+  --lerobot-dir D  转换后的 LeRobot 数据集目录（默认 data/lerobot/<dataset 名>）
   --img-size N     相机分辨率（默认 128）
   --collect-eps N  采集回合数（默认 140）
   --train-steps N  训练步数（默认 6000）
@@ -85,6 +87,7 @@ while [[ $# -gt 0 ]]; do
     --stage) STAGE=$2; shift 2 ;;
     --backend) BACKEND=$2; shift 2 ;;
     --dataset) DATASET=$2; shift 2 ;;
+    --lerobot-dir) LEROBOT_DIR=$2; shift 2 ;;
     --img-size) IMG_SIZE=$2; shift 2 ;;
     --collect-eps) COLLECT_EPS=$2; shift 2 ;;
     --train-steps) TRAIN_STEPS=$2; shift 2 ;;
@@ -114,7 +117,7 @@ export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 export TOKENIZERS_PARALLELISM=false
 
 OUT_EVAL=${OUT_EVAL:-outputs/eval/$BACKEND}
-LEROBOT_DIR=data/lerobot/$(basename "$DATASET")
+LEROBOT_DIR=${LEROBOT_DIR:-data/lerobot/$(basename "$DATASET")}
 LOG_DIR=outputs/logs
 mkdir -p "$LOG_DIR" "$OUT_EVAL"
 
@@ -192,6 +195,8 @@ do_report() {
   "$PY" -m analysis.rescore_official || echo "警告：官方口径重算失败（可否没有评测记录？）"
   "$PY" -m analysis.failure_attribution || echo "警告：失败归因失败"
   "$PY" -m analysis.rubric_audit || echo "警告：评分口径审计失败"
+  "$PY" -m analysis.norm_audit \
+      --meta "${LEROBOT_DIR}/meta/stats.json" || echo "警告：归一化体检失败（还没转换数据集？）"
 }
 
 run_stage() {

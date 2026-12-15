@@ -59,6 +59,9 @@ def main() -> None:
     ap.add_argument("--max-episodes", type=int, default=None)
     ap.add_argument("--vcodec", default="h264",
                     choices=["auto", "h264", "hevc", "libsvtav1"])
+    ap.add_argument("--std-floor", type=float, default=0.05,
+                    help="对 action / observation.state 的 std 设下限，避免近零方差维度被 z-score 放大"
+                         "（0 表示不处理；见 analysis/norm_audit.md）")
     ap.add_argument("--overwrite", action="store_true")
     args = ap.parse_args()
 
@@ -113,7 +116,30 @@ def main() -> None:
             print(f"[to_lerobot] {i + 1}/{len(files)} episodes", flush=True)
 
     ds.finalize()
-    print(json.dumps({"out": str(out), "episodes": len(files), "img": [img_h, img_w]}, indent=2))
+
+    # --- 归一化修正 -------------------------------------------------------
+    # 专家的转动动作与关节速度几乎恒定（std 1e-4~1e-5），MEAN_STD 归一化会把这些
+    # 维度的幅度放大 10~1000 倍，既主导训练损失又把噪声灌进状态编码器。
+    # 这里给 std 设下限；训练与评测读的是同一份 stats.json，因此两端一致。
+    stats_path = out / "meta" / "stats.json"
+    raised = []
+    if args.std_floor > 0 and stats_path.exists():
+        stats = json.loads(stats_path.read_text())
+        for key in ("action", "observation.state"):
+            if key not in stats:
+                continue
+            std = [float(v) for v in stats[key]["std"]]
+            new = [max(v, args.std_floor) for v in std]
+            raised += [f"{key}[{i}]:{std[i]:.6f}->{new[i]:.3f}"
+                       for i in range(len(std)) if new[i] > std[i]]
+            stats[key]["std"] = new
+        stats_path.write_text(json.dumps(stats, indent=2))
+        print(f"[to_lerobot] std floor {args.std_floor}: 抬高 {len(raised)} 个维度")
+        for r in raised:
+            print("   ", r)
+
+    print(json.dumps({"out": str(out), "episodes": len(files), "img": [img_h, img_w],
+                      "std_floored_dims": len(raised)}, indent=2))
 
 
 if __name__ == "__main__":

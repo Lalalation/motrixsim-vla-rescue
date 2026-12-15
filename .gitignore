@@ -3,6 +3,7 @@ data/datasets/*/episodes/
 data/datasets/*/*.hdf5
 data/lerobot/*/data/
 data/lerobot/*/videos/
+data/lerobot/*/images/
 outputs/
 ckpt/
 *.tgz

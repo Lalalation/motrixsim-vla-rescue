@@ -61,6 +61,9 @@
 6/20 到了位置但没夹住；对比专家 11 步内进 3 cm、最近 1.4 mm。
 评分口径审查（`analysis/rubric_audit.md`）证明**不是评分过严**：141 个回合中「真的叠上却没给分」的假阴性为 0，
 容差放宽到 2 倍也只能多 1 个成功。
+归一化体检（`analysis/norm_audit.md`）发现 **12/28 个通道是近零方差**，z-score 后幅度被放大 10–1000 倍
+（`state[11]` 达 64、`action[5]` 达 9.2），训练损失被转动/速度维度主导——已在 `data/to_lerobot.py`
+用 `--std-floor 0.05` 修正，待重训验证。
 
 完整表、消融、失败分类见 `docs/REPORT.md`；历史口径（2.5×4 阶段 + 重试扣分）的对照列在
 `analysis/official_rescore.md`。
@@ -127,8 +130,9 @@ assets/     franka_emika_panda（仓库自带模型）
 
 1. **π0-LoRA 权重缺失**：早期 128 MB adapter 在释放 GPU 实例时丢失，需要重训约 75 分钟。
 2. **SmolVLA 2000 步之后的训练日志丢失**：只剩 loss 曲线前 2000 步（`docs/figures/`）。
-3. **开源基线未训出正分**：SmolVLA 20 回合 0 分；下一步按 `analysis/attribution.md` 的结论排查
-   视觉-动作对齐（分辨率 / 归一化 / 视角），并用 256px 数据重训。
+3. **开源基线未训出正分**：SmolVLA 20 回合 0 分。已定位到归一化病态（`analysis/norm_audit.md`，
+   12/28 通道近零方差被放大 10–1000 倍）并在 `data/to_lerobot.py --std-floor` 修复，
+   等 4090 就位后用 256px 数据重训验证。
 4. **机械臂是 Panda 而非 UR5**（见第一节）。
 5. **Demo 录屏**：现有 `outputs/demo/demo.mp4` 是「专家 10 分 vs 策略 0 分」的对照，策略本身尚未完成任务；
    等开源基线训出正分后重录。
