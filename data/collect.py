@@ -147,6 +147,8 @@ def main() -> None:
     ap.add_argument("--img-size", type=int, default=128, help="camera resolution (square)")
     ap.add_argument("--scene-dir", default="/tmp/stack_blocks")
     ap.add_argument("--max-steps", type=int, default=150)
+    ap.add_argument("--max-new", type=int, default=0,
+                    help="本轮最多新采多少集（0=不限）；便于把长任务切成多段续采")
     ap.add_argument("--domain-rand", action="store_true",
                     help="randomise table colour / light / camera / mass / friction per episode")
     ap.add_argument("--noise", type=float, default=0.0,
@@ -188,9 +190,25 @@ def main() -> None:
     }
 
     t_start = time.time()
+    new_count = 0
     for i, seed in enumerate(seeds):
+        if args.max_new and new_count >= args.max_new:
+            print(f"[stop] 本轮新增 {new_count} 集，下一次调用会自动跳过已有文件继续", flush=True)
+            break
         dst = ep_dir / f"ep_{i:05d}.hdf5"
         if dst.exists() and not args.overwrite:
+            # 断点续采：把已有文件的属性回填进报告，保证 dataset_info.json 覆盖全集
+            with h5py.File(dst, "r") as hf:
+                report["episodes"].append({
+                    "seed": int(hf.attrs.get("seed", seed)),
+                    "kept": bool(hf.attrs.get("success", True)),
+                    "score": float(hf.attrs.get("score", 0.0)),
+                    "stages": json.loads(hf.attrs.get("stages", "{}")),
+                    "steps": int(hf["actions"].shape[0]),
+                    "wall_time": None,
+                    "source": f"{out.name}/{dst.name}",
+                    "reused": True,
+                })
             print(f"[{i + 1}/{len(seeds)}] seed={seed} skip (exists)", flush=True)
             continue
         if args.domain_rand and i > 0:
@@ -199,6 +217,7 @@ def main() -> None:
             write_scene(cfg.scene, scene_path, rng=np.random.default_rng(seed))
             env = StackBlocksEnv(cfg, scene_path=scene_path)
         ep = collect_episode(env, seed, expert_cfg(seed, args.xy_jitter, args.noise), args.max_steps)
+        new_count += 1
         sc = ep["score"]
         kept = passes_gate(ep, args.max_steps)
         if kept:

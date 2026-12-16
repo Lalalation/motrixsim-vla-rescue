@@ -122,3 +122,27 @@ bash scripts/run_all.sh --stage eval --backend smolvla \
 | OOM | `BATCH=8`，或 `--policy.dtype=bfloat16` 已默认 |
 | 下载 base 权重很慢 | `export HF_ENDPOINT=https://hf-mirror.com` |
 | 想同时试 256 分辨率 | 需先全量重采 139 集 @256（约 2.2 h CPU），再用 `--img-size 256` 转换与评测 |
+
+## 9. 256 分辨率消融（进阶 7 / 分辨率验证）
+
+139 集 @256 数据已采完并转好（`--std-floor 0.05`，139 集 / 11,881 帧，打包 27,061,710 B，
+md5 `39a45c97ab0a2c7b968ce6b0a0eb994f`）。
+
+```bash
+# 数据：Release 资产（若尚未上传，用仓库内 deliverables/datasets/lerobot_v3_256.tgz）
+curl -L -o lerobot_v3_256.tgz \
+  https://github.com/Lalalation/motrixsim-vla-rescue/releases/download/v0.7-lerobot-v3-256/lerobot_v3_256.tgz
+tar xzf lerobot_v3_256.tgz          # 解出 data/lerobot/v3_256/
+
+# 训练：与 128 完全同配置，只换数据
+BASE=ckpt/smolvla_base DATA_ROOT=data/lerobot/v3_256 STEPS=8000 BATCH=16 \
+OUT=outputs/smolvla_v3_256 PY=$(which python) bash scripts/train_smolvla.sh
+
+# 评测：分辨率必须与数据一致
+bash scripts/run_all.sh --stage eval --backend smolvla \
+  --ckpt /path/to/checkpoints/008000/pretrained_model \
+  --dataset data/datasets/v3_256 --lerobot-dir data/lerobot/v3_256 \
+  --eval-eps 20 --seed0 5000 --img-size 256
+```
+
+只改分辨率、其它全不变，才能把“128 下 0 分”归因到观测信息量而不是别的因素。
