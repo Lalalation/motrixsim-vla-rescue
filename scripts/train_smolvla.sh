@@ -22,6 +22,8 @@ DATA_ROOT=${DATA_ROOT:-data/lerobot/stack_color_blocks_v2}
 REPO_ID=${REPO_ID:-local/$(basename "$DATA_ROOT")}
 SEED=${SEED:-1000}
 SAVE_FREQ=${SAVE_FREQ:-2000}
+# 我们的数据集用 front/wrist 命名，smolvla_base 期望 camera1/2/3（第三路由 empty_cameras 补空）
+RENAME_MAP=${RENAME_MAP:-'{"observation.images.front": "observation.images.camera1", "observation.images.wrist": "observation.images.camera2"}'}
 BASE=${BASE:-ckpt/smolvla_base}
 LERO_BIN=${LERO_BIN:-$("${PY:-python}" -c "import shutil,sys; p=shutil.which('lerobot-train'); sys.stdout.write(p or '')")}
 
@@ -38,16 +40,26 @@ export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 export TOKENIZERS_PARALLELISM=false
 
 echo "[train_smolvla] data=$DATA_ROOT steps=$STEPS batch=$BATCH lr=$LR out=$OUT"
+
+# lerobot 0.4.4 的 parser 在检测到 --policy.path 时会把所有 --policy.* 参数过滤掉，
+# 因此基座权重这条路只传 path，其余 policy 超参必须写在基座的 config.json 里
+# （device / dtype / train_expert_only / freeze_vision_encoder / optimizer_lr）。
+if [[ -n "${BASE:-}" && -d "${BASE:-}" ]]; then
+  POLICY_ARGS=(--policy.path="$BASE")
+else
+  POLICY_ARGS=(--policy.type=smolvla
+               --policy.device=cuda
+               --policy.use_amp=true
+               --policy.train_expert_only=true
+               --policy.freeze_vision_encoder=true
+               --policy.optimizer_lr="$LR")
+fi
+
 "$LERO_BIN" \
-  --policy.type=smolvla \
-  --policy.path="$BASE" \
-  --policy.device=cuda \
-  --policy.dtype=bfloat16 \
-  --policy.train_expert_only=true \
-  --policy.freeze_vision_encoder=true \
-  --policy.optimizer_lr="$LR" \
+  "${POLICY_ARGS[@]}" \
   --dataset.repo_id="$REPO_ID" \
   --dataset.root="$DATA_ROOT" \
+  --rename_map="$RENAME_MAP" \
   --dataset.video_backend=pyav \
   --batch_size="$BATCH" \
   --steps="$STEPS" \

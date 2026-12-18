@@ -7,19 +7,23 @@
 
 ---
 
-## 1. 环境
+## 1. 环境（2026-12-18 在 featurize RTX 4090 上实测）
 
 ```bash
 git clone https://<TOKEN>@github.com/Lalalation/motrixsim-vla-rescue.git
 cd motrixsim-vla-rescue
 
+# 必须是干净 venv，不要加 --system-site-packages：
+# 镜像自带的 conda 里有旧 ml_dtypes，会和新 numpy 冲突（numpy.core.umath failed to import）
 python3.11 -m venv ~/venv-smolvla && source ~/venv-smolvla/bin/activate
 pip install --upgrade pip
-pip install "lerobot==0.4.4"
 
-# 确认是 CUDA 版 torch；如果是 CPU 版，重装：
+# transformers 必须锁 4.57.x：5.x 的 dataclass 改动会让 lerobot 0.4.4 直接崩
+# （TypeError: non-default argument 'backbone_cfg' follows default argument）
+pip install "lerobot==0.4.4" "transformers==4.57.6" num2words accelerate einops av
+
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-# pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+# 实测会装到 torch 2.10.0+cu128，cuda True
 ```
 
 `requirements.txt` 里的 `motrixsim` 只有 Linux x86_64 + cp311 的 wheel，且训练用不到，**GPU 机上不要装**。
@@ -63,7 +67,35 @@ export HF_ENDPOINT=https://hf-mirror.com
 huggingface-cli download lerobot/smolvla_base --local-dir ckpt/smolvla_base
 ```
 
-（也可以不下载，直接把 `BASE=lerobot/smolvla_base` 交给训练脚本，让它自己拉。）
+**必须让 GPU 机能联网一次**：`smolvla_base` 目录里不含 tokenizer，SmolVLA 会去拉
+`HuggingFaceTB/SmolVLM2-500M-Video-Instruct` 的分词器。训练脚本默认 `HF_HUB_OFFLINE=1`，
+若看到 `couldn't connect to 'https://hf-mirror.com'`，先跑一次：
+
+```bash
+export HF_ENDPOINT=https://hf-mirror.com HF_HUB_OFFLINE=0
+python -c "from transformers import AutoTokenizer; AutoTokenizer.from_pretrained('HuggingFaceTB/SmolVLM2-500M-Video-Instruct')"
+```
+
+## 3.5 base 的 `config.json` 需要改三处（lerobot 0.4.4 的限制）
+
+用 `--policy.path` 时，lerobot 会把**所有** `--policy.*` 命令行参数过滤掉，所以这些只能写进 config：
+
+```bash
+python - <<'PY'
+import json, os
+p = os.path.expanduser("~/ckpt/smolvla_base/config.json")
+c = json.load(open(p))
+c.pop("dtype", None)        # 4.4.4 的 SmolVLAConfig 没有 dtype 字段（用了会 DecodingError）
+c["use_amp"] = True         # 混合精度开关叫 use_amp
+c["empty_cameras"] = 1      # 我们只有两路相机，第三路 camera3 留空
+c["repo_id"] = "local/smolvla_stack_blocks"   # 否则 validate 报 'policy.repo_id' missing
+c["push_to_hub"] = False
+json.dump(c, open(p, "w"), indent=2)
+PY
+```
+
+另外数据集里的相机叫 `front` / `wrist`，而 `smolvla_base` 期望 `camera1/2/3`，
+训练脚本已内置 `--rename_map` 完成映射（`front→camera1`、`wrist→camera2`）。
 
 ## 4. 训练（一条命令）
 
@@ -117,11 +149,18 @@ bash scripts/run_all.sh --stage eval --backend smolvla \
 
 | 现象 | 处理 |
 | --- | --- |
-| `torch.cuda.is_available() == False` | 装 cu121 版 torch（见 §1） |
+| `torch.cuda.is_available() == False` | 装 cu128 版 torch（`pip install torch --index-url https://download.pytorch.org/whl/cu128`） |
+| `numpy.core.umath failed to import` | venv 用了 `--system-site-packages` 并撞上镜像自带的旧 ml_dtypes → 重建干净 venv |
+| `non-default argument 'backbone_cfg' follows default argument` | transformers 太新 → `pip install transformers==4.57.6` |
+| `The fields \`dtype\` are not valid for SmolVLAConfig` | 从 config.json 删掉 `dtype`，改用 `use_amp: true` |
+| `'policy.repo_id' argument missing` | config.json 里补 `repo_id` 并设 `push_to_hub: false` |
+| `Missing features: camera1/2/3 ... Extra: front/wrist` | 加 `--rename_map`（脚本已内置），并把 `empty_cameras` 设为 1 |
+| `couldn't connect to hf-mirror.com` | 缺 tokenizer 缓存 → `HF_HUB_OFFLINE=0` 先下 `SmolVLM2-500M-Video-Instruct` 的分词器 |
+| `Output directory ... already exists` | 换 `OUT` 或先 `rm -rf`（脚本已自动清理） |
 | 找不到 `lerobot-train` | `pip show lerobot` 确认装在当前 venv；或用 `LERO_BIN=$(which lerobot-train)` |
-| OOM | `BATCH=8`，或 `--policy.dtype=bfloat16` 已默认 |
+| OOM | `BATCH=8`（`use_amp` 已在 config 里开启） |
 | 下载 base 权重很慢 | `export HF_ENDPOINT=https://hf-mirror.com` |
-| 想同时试 256 分辨率 | 需先全量重采 139 集 @256（约 2.2 h CPU），再用 `--img-size 256` 转换与评测 |
+| 想同时试 256 分辨率 | 见 §9（数据已备好） |
 
 ## 9. 256 分辨率消融（进阶 7 / 分辨率验证）
 

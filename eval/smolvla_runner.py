@@ -10,7 +10,12 @@ Two modes:
   * ``ckpt`` = the untouched ``lerobot/smolvla_base`` checkout (zero-shot baseline)
 
 Only dataset *metadata* is needed on the CPU box: the images fed to the policy
-come from the simulator, and normalisation uses ``meta/stats.json``.
+come from the simulator, and normalisation comes from the checkpoint's own
+preprocessor (falling back to ``meta/stats.json`` for the base model).
+
+Camera keys: our dataset uses ``front`` / ``wrist``; ``smolvla_base`` expects
+``camera1/2/3``. The runner reads the image keys from the policy config and maps
+ours onto them in order, so fine-tuned (camera1/2) and base (camera1/2/3) both work.
 """
 
 from __future__ import annotations
@@ -44,36 +49,48 @@ def load_meta(dataset_root: str | Path):
 class SmolVLARunner:
     def __init__(self, ckpt: str | Path, dataset_root: str | Path = "data/lerobot/stack_color_blocks_v2",
                  device: str = "cpu", n_threads: int = 4, dtype: str = "float32"):
-        from lerobot.policies.factory import make_policy
-        from lerobot.policies.smolvla.configuration_smolvla import SmolVLAConfig
+        from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
         from lerobot.policies.smolvla.processor_smolvla import make_smolvla_pre_post_processors
 
         torch.set_num_threads(n_threads)
         self.device = device
         self.meta = load_meta(dataset_root)
 
-        cfg = SmolVLAConfig(pretrained_path=str(ckpt))
-        cfg.device = device
-        cfg.dtype = dtype
-        self.policy = make_policy(cfg, ds_meta=self.meta)
-        self.policy.eval()
-        self.pre, self.post = make_smolvla_pre_post_processors(cfg, dataset_stats=self.meta.stats)
+        # 直接加载 checkpoint 的 config + 权重，避免 make_policy 的特征名校验
+        self.policy = SmolVLAPolicy.from_pretrained(str(ckpt))
+        self.policy.config.device = device
+        self.policy.to(device).eval()
+
+        cfg = self.policy.config
+        # 优先用 checkpoint 自带归一化器；缺失时回退数据集统计量
+        try:
+            self.pre, self.post = make_smolvla_pre_post_processors(cfg, dataset_stats=None)
+        except Exception:  # noqa: BLE001
+            self.pre, self.post = make_smolvla_pre_post_processors(cfg, dataset_stats=self.meta.stats)
+
         self.horizon = int(cfg.chunk_size)
         self.step = -1
+
+        # 观测相机 key 由 policy 决定（camera1/2/3），我们的 front/wrist 按顺序映射
+        feats = getattr(cfg, "input_features", {}) or {}
+        self.img_keys = [k for k in feats if k.startswith("observation.images.")]
+        self.img_keys.sort()
+        self.our_keys = ["front_cam", "wrist_cam"]
 
     def _batch(self, obs, instruction: str):
         def img(a: np.ndarray) -> torch.Tensor:
             t = torch.from_numpy(np.ascontiguousarray(a)).float().div_(255.0)
             return t.permute(2, 0, 1).unsqueeze(0)
 
-        return self.pre({
-            "observation.images.front": img(obs["images"]["front_cam"]),
-            "observation.images.wrist": img(obs["images"]["wrist_cam"]),
+        batch = {
             "observation.state": torch.from_numpy(
                 np.asarray(obs["proprio"], np.float32)).unsqueeze(0),
             "action": torch.zeros(1, 7),
             "task": [instruction],
-        })
+        }
+        for policy_key, our_key in zip(self.img_keys, self.our_keys):
+            batch[policy_key] = img(obs["images"][our_key])
+        return self.pre(batch)
 
     @torch.no_grad()
     def act(self, obs, instruction: str) -> np.ndarray:
