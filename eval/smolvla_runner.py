@@ -62,11 +62,10 @@ class SmolVLARunner:
         self.policy.to(device).eval()
 
         cfg = self.policy.config
-        # 优先用 checkpoint 自带归一化器；缺失时回退数据集统计量
-        try:
-            self.pre, self.post = make_smolvla_pre_post_processors(cfg, dataset_stats=None)
-        except Exception:  # noqa: BLE001
-            self.pre, self.post = make_smolvla_pre_post_processors(cfg, dataset_stats=self.meta.stats)
+        # 训练时用的就是这份数据集的统计量（meta/stats.json，含 --std-floor 0.05 修正），
+        # 评测必须传进去：传 None 时 NormalizerProcessorStep 的 stats 为空 = 不归一化，
+        # 输入与输出尺度全错，结果无效。
+        self.pre, self.post = make_smolvla_pre_post_processors(cfg, dataset_stats=self.meta.stats)
 
         self.horizon = int(cfg.chunk_size)
         self.step = -1

@@ -38,6 +38,14 @@ process: ``multiprocessing`` spawn plus ``RenderApp`` hangs (docs/NOTES_DEBUG.md
 from __future__ import annotations
 
 import argparse
+
+# 四条指令（评测按 seed % 4 轮换），逐字取自历史评测记录 outputs/eval/smolvla_seed5100/episodes.json
+INSTRUCTIONS = [
+    "Stack the yellow block on top of the orange block.",
+    "Place the yellow block on top of the orange block.",
+    "Pick up the yellow block and stack it onto the orange block.",
+    "Put the yellow cube on the orange cube.",
+]
 import json
 import time
 from pathlib import Path
