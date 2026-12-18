@@ -122,7 +122,9 @@ assets/     franka_emika_panda（仓库自带模型）
 | `10_smolvla_v2_004000.tar` / `04_..._002000.tar` | 中间 checkpoint |
 | `06_minivla_weights.tar` | MiniVLA 内部对照权重 |
 | `v3_256_analysis.tgz` | 256×256 小样本（10 集）+ 归因/口径审计产物 |
-| `12_outputs_full.tgz` | 全部评测结果与视频 |
+| `v0.6` / `v0.7` | LeRobot 数据集：128px / 256px（139 集，`--std-floor 0.05`），4090 可直接训练 |
+| `v0.8` | outputs 全量（含 12-15 之后新增的 v3 评测视频、SmolVLA 日志、loss 曲线）+ `demo_stack_blocks.mp4` |
+| `12_outputs_full.tgz` | 全部评测结果与视频（12-14 快照） |
 
 数据格式与采集参数见 `docs/DATA_CARD.md`。
 
@@ -134,8 +136,11 @@ assets/     franka_emika_panda（仓库自带模型）
    12/28 通道近零方差被放大 10–1000 倍）并在 `data/to_lerobot.py --std-floor` 修复，
    等 4090 就位后用 256px 数据重训验证。
 4. **机械臂是 Panda 而非 UR5**（见第一节）。
-5. **Demo 录屏**：现有 `outputs/demo/demo.mp4` 是「专家 10 分 vs 策略 0 分」的对照，策略本身尚未完成任务；
-   等开源基线训出正分后重录。
+5. **Demo 录屏**：`outputs/demo/demo.mp4`（Release `v0.8` 的 `demo_stack_blocks.mp4`，39 s / 520×288）
+   是 3 段对照：MiniVLA 成功（10/10）、SmolVLA 8000 步失败（0/10）、π0-LoRA 失败（0/10）。
+   开源基线尚未达标，因此这份 demo 只能证明"场景与评分可用、基线未收敛"，正分版本待重训后重录。
+6. **256px 原始 HDF5（1.23 GB）未上传**：Release `v0.7` 的 LeRobot 包已包含全部观测（双路 RGB/状态/动作/指令），
+   可直接训练；原始 HDF5 仅保留在本地，用于后续改转换参数时重来。
 
 ## 八、文档索引
 

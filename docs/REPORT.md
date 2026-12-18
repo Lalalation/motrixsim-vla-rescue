@@ -200,4 +200,4 @@ bash scripts/run_all.sh --backend smolvla --device cuda --train-steps 8000   # �
 | 训练产物 | Release `09/10/04`（SmolVLA 三档）、`06`（MiniVLA） | ⚠️ 缺 π0 |
 | 评测结果（20 回合、得分、成功/失败视频） | `outputs/eval/`、Release `12_outputs_full.tgz` | ✅ |
 | 总结文档 | 本文件 + `docs/METHOD.md`、`LIMITATIONS.md` | ✅ |
-| Demo 录屏 | `outputs/demo/demo.mp4` | ⚠️ 策略未达标 |
+| Demo 录屏 | `outputs/demo/demo.mp4`（Release `v0.8`） | ⚠️ 3 段对照（MiniVLA 成功 / SmolVLA 失败 / π0 失败），策略未达标 |
