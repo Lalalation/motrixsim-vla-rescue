@@ -123,6 +123,7 @@ def main():
     })
     summary.update({
         "episodes": len(results),
+        "seed0": int(results[0]["seed"]),
         "seeds": [int(r["seed"]) for r in results],
         "success_rate": float(succ.mean()),
         "mean_score": float(scores.mean()),

@@ -28,9 +28,9 @@
 | 场景对齐 + 合成数据 | ✅ | `sim/`、`data/datasets/v2`（139 集 @128）、`data/datasets/v3_256`（139 集 @256） |
 | 选开源 VLA 基线并后训练 | ✅（能训练、能评测）／⚠️（仅部分得分，SR 未破 0） | SmolVLA 8000 步（原始 + 128 std-floor 重训 + 256 重训）、π0-LoRA 2000 步（权重已补回，Release `v0.11`） |
 | 随机初始位姿评测、评分与原任务一致 | ✅ | `eval/run_eval.py`、`sim/env.py::score`、`analysis/rubric_audit.md` |
-| 记录过程、保留交付物 | ✅（含事故说明） | π0 adapter 已重训并上传 `v0.11`；SmolVLA 完整 8000 步日志/曲线在 `v0.9`/`v0.10` 与 `outputs/logs/`；一次 OOM 事故导致 20 回合前 7 条仅存日志行+视频，见 §6.6.1 / §7 |
+| 记录过程、保留交付物 | ✅（含事故说明） | π0 adapter 已重训并上传 `v0.11`；SmolVLA 完整 8000 步日志/曲线在 `v0.9`/`v0.10` 与 `outputs/logs/`；20 回合完整评测在 `outputs/eval/smolvla_stdfloor_20/` 与 `v0.13`；一次 OOM 事故导致 20 回合前 7 条仅存日志行+视频，见 §6.6.1 / §7 |
 | README + 一键命令 | ✅ | 根目录 `README.md`、`scripts/run_all.sh` |
-| 代码 / 数据集 / 训练产物 / 评测 / 总结 / 录屏 | ✅（录屏为对照片，见 §7） | Release `v0.6`–`v0.11`；`docs/REPORT.md`、`outputs/logs/`、`figures/` |
+| 代码 / 数据集 / 训练产物 / 评测 / 总结 / 录屏 | ✅（录屏为对照片，见 §7） | Release `v0.6`–`v0.13`；`docs/REPORT.md`、`outputs/logs/`、`figures/` |
 
 ## 2. 场景与环境
 
@@ -90,7 +90,7 @@ DLS-IK（12 次迭代、阻尼 0.06）转 7 个关节位置目标。与 OpenVLA 
 | MiniVLA-big70 | 内部对照 | 5% | 4.00 ± 2.55 | 75% | 5% | 2.33 |
 | MiniVLA-big + 位置编码 | 内部对照 | 5% | 3.75 ± 2.68 | 70% | 5% | 2.67 |
 | **SmolVLA 8000 步** | **开源基线** | 0% | 0.00 | 0% | 0% | 0.00 |
-| **SmolVLA 8000 步（128 std-floor 重训）** | **开源基线** | 20（进行中） | 见 §6.6.1 | 见 §6.6.1 | 见 §6.6.1 | — |
+| **SmolVLA 8000 步（128 std-floor 重训）** | **开源基线** | 0% | 1.00 ± 2.00 | 20%（4/20） | 0% | —（20 回合，见 §6.6.1） |
 | SmolVLA 零样本 | 开源基线 | 0% | 0.00 | 0% | 0% | 0.00 |
 | π0-LoRA 2000 步 | 开源基线 | 0% | 1.00 ± 2.00 | 20% | 0% | 0.70 |
 
@@ -198,13 +198,18 @@ SmolVLA 用数据集统计量做 MEAN_STD 归一化 `z = (x-mean)/std`。专家�
 ### 6.6.1 20 回合正式评测（seed 5000–5019，128px std-floor 重训模型）
 
 **运行方式与事故（如实记录）**：为压进时间窗，20 回合先用两个进程拆成 5000–5009 / 5010–5019 并行，但本机是 4 核 8 线程（i5-1135G7），两进程互相争用使单回合从 ~6 min 拖到 ~12.7 min，遂停掉后半段只留 5000–5009 单跑；跑到第 7 回合（seed 5006，16:48:54）时宿主机内存不足，该进程被 OOM 杀掉（`rc=137`），`episodes.json` 未落盘，**前 7 回合只保留了逐回合日志行与 7 段视频**。随后改为单进程分片跑剩余 13 回合（5007–5019，带视频，每片独立落盘），并用 `analysis/merge_eval.py` 合并。
-前 7 回合的日志行恢复结果（seed 5000–5006）：得分 `[0, 0, 0, 0, 5, 0, 0]`，SR 0/7，均分 0.71 ± 1.75，抓取 1/7（14.3%），叠放 0/7；seed 5004 得 5.00（Grasp 5 分）。其余 13 回合的结果在分片跑完后追加（`outputs/eval/smolvla_stdfloor_20/summary.json`）。
+前 7 回合的日志行恢复结果（seed 5000–5006）：得分 `[0, 0, 0, 0, 5, 0, 0]`，SR 0/7，均分 0.71 ± 1.75，抓取 1/7（14.3%），叠放 0/7；seed 5004 得 5.00（Grasp 5 分）。其余 13 回合（5007–5019）已分片跑完并合并。
+
+**20 回合最终结果（seed 5000–5019，官方口径 Grasp 5 + Place 5）**：得分序列 `[0,0,0,0,5,0,0, 0,0,5,0, 5,0,0,0, 0,0,0,5,0]`，
+**SR 0/20（0%）**，均分 **1.00 ± 2.00**，**抓取 4/20（20%）**（seed 5004 / 5009 / 5011 / 5018 各得 Grasp 5 分），**叠放 0/20**；
+20 个回合全部跑满 150 步（每回合策略时长 15.0 s）；合并记录见 `outputs/eval/smolvla_stdfloor_20/summary.json`、`episodes.json` 与 20 段视频，
+发布在 Release `v0.13-stdfloor-20-full`。与修复归一化之前（原始 SmolVLA 8000 步：抓取 2/40）相比，抓取率有提升（4/20 vs 2/40），但仍没有一次完成叠放。
 
 **可复现性备注**：同一 seed 在两次不同进程中并不保证逐位复现（CPU OpenMP / lavapipe 浮点归约顺序不同，闭环 rollout 会放大成不同轨迹：例如 seed 5000 在早前单跑中曾得 5 分、本次为 0 分）。因此评测结论以 20 个 seed 的统计量为准，而非单条 seed 重放。
 
 ## 7. 局限与未完成项
 
-1. **开源基线未收敛成完整任务**：20 回合里目前证据是 SR 0%、有 Grasp 5 分的部分得分（5 回合快筛 1/5、20 回合前 7 条 1/7 抓取成功，均未叠放成功）；teacher forcing 证明推理链路无误，剩余差距是闭环协变量漂移。
+1. **开源基线未收敛成完整任务**：20 回合完整评测 SR 0/20、均分 1.00 ± 2.00、抓取 4/20（20%）、叠放 0/20（5 回合快筛 1/5、20 回合 4/20 抓取成功但均未叠放成功）；teacher forcing 证明推理链路无误，剩余差距是闭环协变量漂移。
 2. **256px 重训模型已训未评**（Release `v0.10`）：评测它需要 `--img-size 256 --smolvla-data data/lerobot/v3_256 --instruction "Stack the yellow block on top of the orange block."`，本次时间窗内未跑。
 3. **π0-LoRA 重训权重未重新评测**：只补回了 adapter（`v0.11`，2000 步，结构与之前一致）；其评测数字仍是此前那一轮的（SR 0%、均分 1.00±2.00）。
 4. **20 回合前 7 条的记录不完整**：OOM 导致 `episodes.json` 丢失，只有日志行的 score/success/steps 和视频，没有 `stages` 明细、重试次数、末态位姿与末端轨迹；`summary.json` 里这些字段对 5000–5006 为 `null`/`log_only`。
@@ -212,7 +217,7 @@ SmolVLA 用数据集统计量做 MEAN_STD 归一化 `z = (x-mean)/std`。专家�
 6. **机械臂是 Panda 而非 UR5**，数据与策略不能直接上真机。
 7. **抓持为刚性约束**，演示中不含真实接触滑移噪声，策略学到的抓取比真机"容易"。
 8. **渲染为软件光栅**，单回合评测策略时间 15 s，但墙钟约 6 min（4 核 CPU）。
-9. **Demo 录屏**：`outputs/demo/demo.mp4` 是专家 vs 未收敛策略的对照，不代表策略已达标；新增的 7 段 20 回合视频在 Release `v0.12`（`eval_smolvla_stdfloor_20_partial.tgz`）。
+9. **Demo 录屏**：`outputs/demo/demo.mp4` 是专家 vs 未收敛策略的对照，不代表策略已达标；20 回合完整视频（20 段）在 Release `v0.13`（`eval_smolvla_stdfloor_20_full.tgz`），前 7 段也在 `v0.12`。
 
 ## 8. 复现步骤
 
@@ -233,6 +238,6 @@ bash scripts/run_all.sh --backend smolvla --device cuda --train-steps 8000   # �
 | 代码（README + 一键命令） | 本仓库 main（含 `analysis/policy_check.py`、`analysis/merge_eval.py`） | ✅ |
 | 合成数据集 + 数据卡 | `data/datasets/v2`（139@128）、`data/datasets/v3_256`（139@256）、`docs/DATA_CARD.md`；LeRobot 版 Release `v0.6` / `v0.7` | ✅ |
 | 训练产物（checkpoint / 超参 / loss 曲线） | SmolVLA 原版 `09/10/04`、128 std-floor 重训 `v0.9`（720 MB + 完整日志/曲线）、256 重训 `v0.10`（720 MB + 日志/曲线）、π0-LoRA adapter `v0.11`（11.1 MB + 日志）、MiniVLA `06` | ✅ |
-| 评测结果（得分、分阶段、成功/失败视频） | 历史 141 回合在 `outputs/eval/` 与 Release `12_outputs_full.tgz`；std-floor 重训 5 回合快筛在 `v0.10`；20 回合在 `v0.12`（前 7 回合视频+日志恢复的分数）与 `outputs/eval/smolvla_stdfloor_20/` | ✅（20 回合前 7 条记录不完整，见 §6.6.1） |
+| 评测结果（得分、分阶段、成功/失败视频） | 历史 141 回合在 `outputs/eval/` 与 Release `12_outputs_full.tgz`；std-floor 重训 5 回合快筛在 `v0.10`；**20 回合完整评测（seed 5000–5019，含 20 段视频）在 `outputs/eval/smolvla_stdfloor_20/` 与 Release `v0.13`**（前 7 段另见 `v0.12`） | ✅（前 7 条记录不完整，见 §6.6.1） |
 | 总结文档 | 本文件 + `docs/METHOD.md`、`LIMITATIONS.md`、`GPU_RUNBOOK.md` | ✅ |
-| Demo 录屏 | `outputs/demo/demo.mp4`（Release `v0.8`） | ⚠️ 3 段对照（MiniVLA 成功 / SmolVLA 失败 / π0 失败），策略未达标；另有 std-floor 重训模型的每回合视频（`v0.10` 快筛、`v0.12` 20 回合前 7 段） |
+| Demo 录屏 | `outputs/demo/demo.mp4`（Release `v0.8`） | ⚠️ 3 段对照（MiniVLA 成功 / SmolVLA 失败 / π0 失败），策略未达标；另有 std-floor 重训模型的每回合视频（`v0.10` 快筛 5 段、`v0.13` 20 回合 20 段） |
