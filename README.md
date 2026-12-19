@@ -139,6 +139,7 @@ assets/     franka_emika_panda（仓库自带模型）
 | `v0.12-stdfloor-20-partial` | 128 std-floor 重训模型 20 回合评测前 7 回合（seed 5000–5006）的视频与由日志行恢复的分数记录 |
 | `v0.13-stdfloor-20-full` | 128 std-floor 重训模型 20 回合完整评测（seed 5000–5019）：`episodes.json` + `summary.json` + 20 段视频（前 7 条为日志行恢复，标注 `log_only`） |
 | `v0.14-256-quick-eval` | 256px 重训模型 5 回合快筛（seed 5000–5004）：`episodes.json` + `summary.json` + 5 段视频；0/5 成功、抓取 1/5（抓错颜色）、叠放 0/5 |
+| `v0.15-videos` | 全部 31 段视频以独立 `.mp4` 资产上传（demo、20 回合、256 快筛、128 快筛），可在 Release 页逐个点击下载/浏览器播放 |
 | `12_outputs_full.tgz` | 全部评测结果与视频（12-14 快照） |
 
 数据格式与采集参数见 `docs/DATA_CARD.md`。
