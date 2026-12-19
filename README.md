@@ -140,6 +140,11 @@ assets/     franka_emika_panda（仓库自带模型）
 | `v0.13-stdfloor-20-full` | 128 std-floor 重训模型 20 回合完整评测（seed 5000–5019）：`episodes.json` + `summary.json` + 20 段视频（前 7 条为日志行恢复，标注 `log_only`） |
 | `v0.14-256-quick-eval` | 256px 重训模型 5 回合快筛（seed 5000–5004）：`episodes.json` + `summary.json` + 5 段视频；0/5 成功、抓取 1/5（抓错颜色）、叠放 0/5 |
 | `v0.15-videos` | 全部 31 段视频以独立 `.mp4` 资产上传（demo、20 回合、256 快筛、128 快筛），可在 Release 页逐个点击下载/浏览器播放 |
+
+> **在线直接观看**：同样的 31 段视频已入库 [`docs/videos/`](docs/videos/)，在 GitHub 网页点开任意 `.mp4` 的 blob 页面即可内嵌播放（例如
+> [`docs/videos/00_demo_expert_vs_strategy.mp4`](docs/videos/00_demo_expert_vs_strategy.mp4)、
+> [`docs/videos/stdfloor20_failure_ep_05004.mp4`](docs/videos/stdfloor20_failure_ep_05004.mp4)）。
+> 命名：`stdfloor20_*` = 128px std-floor 重训模型 20 回合正式评测（seed 5000–5019；`failure_` 是官方 `success=False`，其中 `ep_05004/05009/05011/05018` 实为抓取得 Grasp 5 分、未叠放）；`smolvla256_*` = 256px 快筛；`stdfloor128quick_*` = 128px 快筛。
 | `12_outputs_full.tgz` | 全部评测结果与视频（12-14 快照） |
 
 数据格式与采集参数见 `docs/DATA_CARD.md`。
